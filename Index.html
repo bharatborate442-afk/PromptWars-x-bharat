@@ -1,5 +1,18 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TRIAD AI — Transparent multi-agent event planning and operational intelligence.">
+  <meta name="theme-color" content="#080d18">
+  <title>TRIAD AI 5.0 — Intelligent Event Operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
 <div class="app-shell">
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">T</div>
@@ -9,12 +22,13 @@
       </div>
     </div>
     <div class="topbar-right">
-      <span class="version-tag">4.0 FINAL</span>
+      <span class="version-tag">5.0 FINAL</span>
       <span class="system-indicator"><i></i> SYSTEM READY</span>
     </div>
   </header>
 
   <main>
+
     <section class="hero">
       <div class="eyebrow">MULTI-AGENT DECISION ENGINE</div>
       <h2>Plan smarter.<br><span>Execute flawlessly.</span></h2>
@@ -24,28 +38,51 @@
     <section class="agent-grid">
       <article class="agent-card">
         <div class="agent-icon">M</div>
-        <div><h3>Mastermind</h3><p>Strategy & dependencies</p><span id="master-status">STANDBY</span></div>
+        <div>
+          <h3>Mastermind</h3>
+          <p>Strategy & dependencies</p>
+          <span id="master-status">STANDBY</span>
+        </div>
       </article>
+
       <article class="agent-card">
         <div class="agent-icon">W</div>
-        <div><h3>Workhorse</h3><p>Budget & resources</p><span id="work-status">STANDBY</span></div>
+        <div>
+          <h3>Workhorse</h3>
+          <p>Budget & resources</p>
+          <span id="work-status">STANDBY</span>
+        </div>
       </article>
+
       <article class="agent-card">
         <div class="agent-icon">D</div>
-        <div><h3>Devil's Advocate</h3><p>Risks & validation</p><span id="devil-status">STANDBY</span></div>
+        <div>
+          <h3>Devil's Advocate</h3>
+          <p>Risks & validation</p>
+          <span id="devil-status">STANDBY</span>
+        </div>
       </article>
     </section>
 
     <section class="panel">
       <div class="section-heading">
-        <div><span class="eyebrow">01 / CONFIGURATION</span><h2>Event parameters</h2></div>
+        <div>
+          <span class="eyebrow">01 / CONFIGURATION</span>
+          <h2>Event parameters</h2>
+        </div>
         <span class="panel-number">INPUT</span>
       </div>
 
       <form id="event-form">
         <div class="form-grid">
-          <label>Event name<input id="eventName" name="eventName" required maxlength="100" placeholder="FutureTech Summit"></label>
-          <label>Event type
+
+          <label>
+            Event name
+            <input id="eventName" name="eventName" required maxlength="120" placeholder="FutureTech Summit">
+          </label>
+
+          <label>
+            Event type
             <select id="eventType" name="eventType" required>
               <option value="Conference">Conference</option>
               <option value="Workshop">Workshop</option>
@@ -57,70 +94,149 @@
               <option value="Community event">Community event</option>
             </select>
           </label>
-          <label>Expected attendees<input id="attendees" name="attendees" type="number" min="1" max="1000000" required placeholder="1000"></label>
-          <label>Duration (days)<input id="days" name="days" type="number" min="1" max="365" required placeholder="5"></label>
-          <label>Available budget (₹)<input id="budget" name="budget" type="number" min="1" max="100000000000" required placeholder="1000000"></label>
-          <label class="full-width">Event objectives<textarea id="objectives" name="objectives" required maxlength="1000" rows="3" placeholder="Technology networking, startup showcase and investor connections"></textarea></label>
+
+          <label>
+            Expected attendees
+            <input id="attendees" name="attendees" type="number" min="1" max="100000" required placeholder="1000">
+          </label>
+
+          <label>
+            Duration (days)
+            <input id="days" name="days" type="number" min="1" max="365" required placeholder="5">
+          </label>
+
+          <label>
+            Available budget (₹)
+            <input id="budget" name="budget" type="number" min="1" max="1000000000000" required placeholder="1000000">
+          </label>
+
+          <label class="full-width">
+            Event objectives
+            <textarea id="objectives" name="objectives" required maxlength="1000" rows="3" placeholder="Technology networking, startup showcase and investor connections"></textarea>
+          </label>
+
         </div>
-        <button class="primary-button" id="initBtn" type="submit">INITIALISE TRIAD ENGINE <span>→</span></button>
+
+        <button class="primary-button" id="initBtn" type="submit">
+          INITIALISE TRIAD ENGINE <span>→</span>
+        </button>
       </form>
     </section>
 
     <section id="results" hidden>
+
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">02 / EXECUTIVE REPORT</span><h2 id="report-title">Event analysis</h2></div><span id="approval-status" class="status-pill">PENDING</span></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">02 / EXECUTIVE REPORT</span>
+            <h2 id="report-title">Event analysis</h2>
+          </div>
+          <span id="approval-status" class="status-pill">PENDING</span>
+        </div>
         <div id="metrics" class="metrics-grid"></div>
         <div id="pipeline" class="pipeline"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">03 / RESOURCE INTELLIGENCE</span><h2>Budget allocation</h2></div></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">03 / RESOURCE INTELLIGENCE</span>
+            <h2>Budget allocation</h2>
+          </div>
+        </div>
         <div id="budget-summary"></div>
         <div id="budgetPlan"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">04 / SCHEDULE INTELLIGENCE</span><h2>Critical path analysis</h2></div><span id="schedule-tag" class="status-pill">PENDING</span></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">04 / SCHEDULE INTELLIGENCE</span>
+            <h2>Critical path analysis</h2>
+          </div>
+          <span id="schedule-tag" class="status-pill">PENDING</span>
+        </div>
         <p id="schedule-summary"></p>
         <div id="critical-path"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">05 / EXECUTION CONTROL</span><h2>Task management</h2></div><span id="progress-label">0% complete</span></div>
-        <div class="progress-track"><div id="progress-bar"></div></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">05 / EXECUTION CONTROL</span>
+            <h2>Task management</h2>
+          </div>
+          <span id="progress-label">0% complete</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar"></div>
+        </div>
         <div id="tasks"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">06 / RISK INTELLIGENCE</span><h2>Risk register</h2></div><span id="risk-count" class="status-pill">0 RISKS</span></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">06 / RISK INTELLIGENCE</span>
+            <h2>Risk register</h2>
+          </div>
+          <span id="risk-count" class="status-pill">0 RISKS</span>
+        </div>
         <p id="risk-summary"></p>
         <div id="risks"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">07 / QUALITY ASSURANCE</span><h2>Automated validation</h2></div><span id="test-count" class="status-pill">PENDING</span></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">07 / QUALITY ASSURANCE</span>
+            <h2>Automated validation</h2>
+          </div>
+          <span id="test-count" class="status-pill">PENDING</span>
+        </div>
         <div id="tests"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">08 / EXPLAINABILITY</span><h2>Agent decisions</h2></div></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">08 / EXPLAINABILITY</span>
+            <h2>Agent decisions</h2>
+          </div>
+        </div>
         <div id="decisions"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><span class="eyebrow">09 / SYSTEM TRACE</span><h2>Audit history</h2></div></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">09 / SYSTEM TRACE</span>
+            <h2>Audit history</h2>
+          </div>
+        </div>
         <div id="audit"></div>
       </section>
 
       <div class="action-bar">
-        <button id="exportBtn" class="primary-button" type="button">EXPORT VERIFIED JSON ↓</button>
-        <button id="newPlanBtn" class="secondary-button" type="button">CREATE NEW PLAN ↻</button>
+        <button id="exportBtn" class="primary-button" type="button">
+          EXPORT VERIFIED JSON ↓
+        </button>
+        <button id="newPlanBtn" class="secondary-button" type="button">
+          CREATE NEW PLAN ↻
+        </button>
       </div>
+
     </section>
+
   </main>
 
   <footer>
-    <strong>TRIAD AI 4.0</strong>
+    <strong>TRIAD AI 5.0</strong>
     <p>Transparent deterministic multi-agent planning simulation. Recommendations require human review before real-world execution.</p>
   </footer>
+
 </div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
